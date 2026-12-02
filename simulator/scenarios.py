@@ -94,6 +94,8 @@ def gen_split(name, count, cfg, root):
         rows["ids"].append(f"ch4t-{name}-{i:06d}")
         rows["xs"].append(xs); rows["q"].append(q)
         rows["u_seq"].append(u_seq); rows["u_mean"].append(u_mean)
+        # "D" stores the Pasquill stability class (0=A .. 5=F) as
+        # exp(stab / 5); stab_of() decodes it and the networks see log(D).
         rows["D"].append(np.exp(stab / 5.0)); rows["sigma"].append(sig)
         rows["n_sensors"].append(n); rows["sensors"].append(pad)
         rows["readings"].append(readings); rows["keep"].append(keep)
